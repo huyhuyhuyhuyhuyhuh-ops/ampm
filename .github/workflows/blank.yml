@@ -10,6 +10,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Unzip project
+        run: |
+          if [ ! -d SafeVault ]; then
+            unzip -q "$(find . -maxdepth 2 -name '*.zip' | head -n 1)"
+          fi
+          ls SafeVault
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
